@@ -1,0 +1,14 @@
+﻿@@SECTION RAM augmentée sur OpenStack-Controller
+@@CMD VBoxManage controlvm OpenStack-Controller acpipowerbutton
+@@CMD VBoxManage modifyvm OpenStack-Controller --memory 6144
+@@CMD VBoxManage startvm OpenStack-Controller --type headless
+@@OUT VM démarrée. SSH OK.
+@@CMD ssh sms@127.0.0.1 -p 2224 "free -h | head -2"
+@@OUT               total        used        free      shared  buff/cache   available
+@@OUT Mem:           5.8Gi       1.1Gi       4.6Gi       7.9Mi       409Mi       4.7Gi
+@@OK RAM VM passée de 4 Go à 6 Go (6144 Mo).
+
+@@SECTION Relance DevStack (stack.sh)
+@@CMD cd /opt/stack/devstack && nohup ./stack.sh > /opt/stack/logs/stack.out 2>&1 &
+@@OUT STARTED - stack.sh en cours (reprise installation).
+@@OUT Note: l'arrêt de la VM a interrompu le run précédent; stack.sh est relancé.

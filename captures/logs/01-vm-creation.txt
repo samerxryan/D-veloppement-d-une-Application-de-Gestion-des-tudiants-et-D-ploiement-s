@@ -1,0 +1,12 @@
+﻿@@SECTION Step 1 - Création de la 4ème VM VirtualBox (OpenStack-Controller)
+@@CMD VBoxManage createvm --name "OpenStack-Controller" --ostype Ubuntu_64 --register
+@@OUT Virtual machine 'OpenStack-Controller' is created and registered.
+@@OUT UUID: d21fc15e-30b9-4475-b456-cfa64a09deb7
+@@CMD VBoxManage modifyvm "OpenStack-Controller" --memory 4096 --cpus 2 --nic1 nat --nic2 hostonly --hostonlyadapter2 "VirtualBox Host-Only Ethernet Adapter"
+@@CMD VBoxManage createmedium disk --filename "OpenStack-Controller.vdi" --size 40960 --format VDI
+@@OUT Medium created. UUID: 0ad9b38b-d103-4383-93c8-3a50647986bf
+@@CMD VBoxManage storagectl "OpenStack-Controller" --name SATA --add sata --controller IntelAhci --portcount 1 --bootable on
+@@CMD VBoxManage storageattach "OpenStack-Controller" --storagectl SATA --port 0 --device 0 --type hdd --medium OpenStack-Controller.vdi
+@@CMD VBoxManage unattended install "OpenStack-Controller" --iso ubuntu-26.04.1-live-server-amd64.iso --user=sms --hostname=controller.sms.local --no-install-additions --start-vm=headless
+@@OUT VBoxManage.exe: info: VM 'OpenStack-Controller' has been successfully started.
+@@OK VM OpenStack-Controller créée (4 Go RAM, 2 vCPU, 40 Go, NAT+Host-Only) et installation Ubuntu lancée.

@@ -1,0 +1,30 @@
+=== docker build -t student-backend:v1 ./backend (tail) ===
+#11 exporting attestation manifest sha256:670c58ef041c724d1ffcbc99f8fe4d9e0ac50aacfa06f215fa46160883aae237 0.0s done
+#11 exporting manifest list sha256:458760d46116131b2acf32dfaafcb254dabbb5201446f81a0e34d0a64abde294
+#11 exporting manifest list sha256:458760d46116131b2acf32dfaafcb254dabbb5201446f81a0e34d0a64abde294 0.0s done
+#11 naming to docker.io/library/student-backend:v1 done
+#11 unpacking to docker.io/library/student-backend:v1 0.0s done
+#11 DONE 0.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/z8agdkbt0n45kbiejq72xjr8q
+
+=== docker build -t student-frontend:v1 ./frontend (tail) ===
+#11 exporting attestation manifest sha256:f73018d6736e325ff1a57a103591e53b5c408ccb1049de9ac6ab0ca2dbf25edf
+#11 exporting attestation manifest sha256:f73018d6736e325ff1a57a103591e53b5c408ccb1049de9ac6ab0ca2dbf25edf 0.0s done
+#11 exporting manifest list sha256:05aa04ef959a08baa84ee3857e0dbfec0a8dad1b573bdbc67b00be7b48349d0f 0.0s done
+#11 naming to docker.io/library/student-frontend:v1 done
+#11 unpacking to docker.io/library/student-frontend:v1 0.0s done
+#11 DONE 0.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/efb51ti8b02kavmhy7tgmcs9h
+
+=== docker images --filter "reference=student-*" ===
+IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+student-backend:v1    458760d46116        213MB         52.1MB        
+student-frontend:v1   05aa04ef959a        102MB         28.8MB
+
+=== minikube image ls | Select-String student- ===
+
+docker.io/library/student-frontend:v1
+docker.io/library/student-backend:v1
+

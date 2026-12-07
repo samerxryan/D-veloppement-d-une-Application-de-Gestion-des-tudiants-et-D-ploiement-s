@@ -1,0 +1,66 @@
+﻿@@SECTION DÃ©ploiement du Tier 1 - Nginx Reverse Proxy (VM 192.168.56.10)
+@@CMD sudo bash /tmp/sms-app/deploy-frontend.sh
+@@STEP ==> [1/5] Installation de Nginx
+@@OUT Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+@@OUT Get:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+@@OUT Get:3 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+@@OUT Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+@@OUT Get:5 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [16.0 MB]
+@@OUT Get:6 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [779 kB]
+@@OUT Get:7 http://security.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+@@OUT Get:8 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.7 kB]
+@@OUT Get:9 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [250 kB]
+@@OUT Get:10 http://security.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+@@OUT Get:11 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.7 kB]
+@@OUT Get:12 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 c-n-f Metadata [3552 B]
+@@OUT Get:13 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [643 kB]
+@@OUT Get:14 http://security.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+@@OUT Get:15 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [28.6 kB]
+@@OUT Get:16 http://security.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+@@OUT Get:17 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Components [212 B]
+@@OUT Get:18 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 c-n-f Metadata [120 B]
+@@OUT Get:19 http://archive.ubuntu.com/ubuntu resolute/universe Translation-en [6329 kB]
+@@OUT Get:20 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Components [4556 kB]
+@@OUT Get:21 http://archive.ubuntu.com/ubuntu resolute/universe amd64 c-n-f Metadata [313 kB]
+@@OUT Get:22 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [290 kB]
+@@OUT Get:23 http://archive.ubuntu.com/ubuntu resolute/multiverse Translation-en [127 kB]
+@@OUT Get:24 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Components [50.0 kB]
+@@OUT Get:25 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 c-n-f Metadata [8276 B]
+@@OUT Get:26 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [960 kB]
+@@OUT Get:27 http://archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [213 kB]
+@@OUT Get:28 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+@@OUT Get:29 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [439 kB]
+@@OUT Get:30 http://archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+@@OUT Get:31 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+@@OUT Get:32 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 c-n-f Metadata [4704 B]
+@@OUT Get:33 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [689 kB]
+@@OUT Get:34 http://archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [142 kB]
+@@OUT Get:35 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [29.6 kB]
+@@OUT Get:36 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+@@OUT Get:37 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Components [216 B]
+@@OUT Get:38 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 c-n-f Metadata [256 B]
+@@OUT Get:39 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 Components [212 B]
+@@OUT Get:40 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 c-n-f Metadata [112 B]
+@@OUT Get:41 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3136 B]
+@@OUT Get:42 http://archive.ubuntu.com/ubuntu resolute-backports/universe Translation-en [7988 B]
+@@OUT Get:43 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1056 B]
+@@OUT Get:44 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 c-n-f Metadata [116 B]
+@@OUT Get:45 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 Components [216 B]
+@@OUT Get:46 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 c-n-f Metadata [120 B]
+@@OUT Get:47 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 Components [216 B]
+@@OUT Get:48 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 c-n-f Metadata [120 B]
+@@OUT Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 nginx-common all 1.28.3-2ubuntu1.14 [39.0 kB]
+@@OUT Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 nginx amd64 1.28.3-2ubuntu1.14 [620 kB]
+@@STEP ==> [2/5] Copie de l'application statique
+@@STEP ==> [3/5] API_BASE_URL = /api (reverse proxy, pas de CORS)
+@@STEP ==> [4/5] Site Nginx + proxy /api -> backend
+@@OUT nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+@@OUT nginx: configuration file /etc/nginx/nginx.conf test is successful
+@@STEP ==> [5/5] Vérification
+@@OUT HTTP 200
+@@OUT {"database":"connected","status":"ok"}
+@@OK ==> [OK] Frontend prêt.
+@@OK Frontend opÃ©rationnel sur le port 80.
+@@OK VÃ©rification via proxy :
+{"database":"connected","status":"ok"}
+@@OK Attendu: {"database":"connected","status":"ok"}

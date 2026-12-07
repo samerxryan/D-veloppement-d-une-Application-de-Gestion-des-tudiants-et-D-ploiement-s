@@ -1,0 +1,32 @@
+#cloud-config
+hostname: frontend
+manage_etc_hosts: true
+preserve_hostname: false
+disable_root: true
+ssh_pwauth: true
+users:
+  - name: sms
+    gecos: SMS Admin
+    groups: [sudo]
+    shell: /bin/bash
+    lock_passwd: false
+    sudo: ALL=(ALL) NOPASSWD:ALL
+chpasswd:
+  expire: false
+  users:
+    - {name: sms, password: 'Sms_2026!', type: text}
+package_update: false
+packages: []
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    nat0:
+      match:
+        macaddress: "08:00:27:85:59:0e"
+      dhcp4: true
+    host0:
+      match:
+        macaddress: "08:00:27:c4:2e:fa"
+      dhcp4: false
+      addresses: ['192.168.56.10/24']

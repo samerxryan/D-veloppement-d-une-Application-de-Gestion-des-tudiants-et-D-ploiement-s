@@ -1,0 +1,15 @@
+﻿@@SECTION Step 2 - DevStack installé (SUCCÈS)
+@@CMD tail -n 12 /opt/stack/logs/stack.out
+@@OUT This is your host IP address: 192.168.56.40
+@@OUT Horizon is now available at http://192.168.56.40/dashboard
+@@OUT Keystone is serving at http://192.168.56.40/identity/
+@@OUT The default users are: admin and demo  |  The password: admin
+@@OUT DevStack Version: 2027.1  (Ubuntu 26.04 resolute)
+@@CMD openstack service list (name/type)
+@@OUT nova compute
+@@OUT nova_legacy compute_legacy
+@@OUT placement placement
+@@OUT neutron network
+@@OUT keystone identity
+@@OUT glance image
+@@OK OpenStack (DevStack) opérationnel sur 192.168.56.40 - Horizon accessible.

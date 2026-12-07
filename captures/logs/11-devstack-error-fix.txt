@@ -1,0 +1,10 @@
+﻿@@SECTION Problème rencontré (stack.sh a échoué)
+@@CMD tail -n 10 /opt/stack/logs/stack.out
+@@OUT sysctl: cannot stat /proc/sys/net/ipv6/conf/fe80::2/accept_ra: No such file or directory
+@@OUT + ./stack.sh:exit_trap:543 : echo 'Error on exit'
+@@OUT Error on exit
+@@OUT + ./stack.sh:exit_trap:560 : exit 1
+@@WARN Cause: DevStack a essayé d'appliquer sysctl IPv6 sur une interface nommée par adresse (fe80::2) au lieu d'un nom d'interface.
+@@CMD echo "IP_VERSION=4" >> /opt/stack/devstack/local.conf
+@@CMD cd /opt/stack/devstack && ./stack.sh  (relance)
+@@OK Correctif appliqué (IP_VERSION=4) + relance de stack.sh.

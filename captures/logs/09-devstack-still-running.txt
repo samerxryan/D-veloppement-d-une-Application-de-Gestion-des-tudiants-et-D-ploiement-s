@@ -1,0 +1,15 @@
+﻿@@SECTION Step 2 - DevStack toujours en cours (preuve réelle)
+@@CMD tail -n 8 /opt/stack/logs/stack.out
+@@OUT Requirement already satisfied: certifi>=2023.5.7 in /usr/lib/python3/dist-packages (from requests>=2.14.2->keystonemiddleware>=7.0.0->keystone==30.1.0.dev40) (2026.1.4)
+@@OUT Collecting elementpath<5.0.0,>=4.1.5 (from xmlschema<3.0.0,>=2.0.0->pysaml2>=5.0.0->keystone==30.1.0.dev40)
+@@OUT   Downloading elementpath-4.8.0-py3-none-any.whl.metadata (7.2 kB)
+@@OUT Collecting repoze.lru>=0.3 (from Routes>=2.3.1->oslo.service>=4.2.0->oslo.messaging>=5.29.0->keystone==30.1.0.dev40)
+@@OUT   Downloading repoze_lru-0.8-py3-none-any.whl.metadata (1.8 kB)
+@@OUT Requirement already satisfied: legacy-cgi>=2.6 in /opt/stack/data/venv/lib/python3.14/site-packages (from WebOb>=1.7.1->keystone==30.1.0.dev40) (2.6.4)
+@@OUT Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+@@OUT    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 6.4 MB/s  0:00:00
+@@CMD free -h | head -2
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       1.2Gi       174Mi        29Mi       2.7Gi       2.6Gi
+@@WARN DevStack installe encore (keystone). VM 4Go RAM saturée (155Mi libre).
+@@WARN Pas de KVM imbriqué sur cet hôte => impossible de lancer 3 instances VM OpenStack ici.

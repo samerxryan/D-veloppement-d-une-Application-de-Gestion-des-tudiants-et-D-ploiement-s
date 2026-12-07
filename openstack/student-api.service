@@ -1,0 +1,39 @@
+# ============================================================================
+# systemd service – Student Management API (Flask + Gunicorn)
+# Deployed on the OpenStack Backend Instance.
+# Runs Gunicorn on 0.0.0.0:5000, reading configuration from /opt/sms/backend/.env
+# ============================================================================
+
+[Unit]
+Description=Student Management API (Flask + Gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/sms/backend
+EnvironmentFile=/opt/sms/backend/.env
+ExecStart=/opt/sms/backend/venv/bin/gunicorn \
+    --workers 4 \
+    --bind 0.0.0.0:5000 \
+    --access-logfile - \
+    --error-logfile - \
+    app:app
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+
+# Notes de déploiement :
+# - Le nombre de workers (4) peut être ajusté selon la taille de la VM.
+# - L'EnvironmentFile pointe vers /opt/sms/backend/.env qui contient :
+#     DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, FLASK_PORT, FLASK_DEBUG, CORS_ORIGINS
+# - Gunicorn lie sur 0.0.0.0:5000 pour être accessible en interne depuis
+#    la Frontend instance (Nginx reverse proxy) ou directement depuis le réseau
+#    privé OpenStack (selon la Security Group sg-backend).
+# - Après toute modification de .env, exécuter :
+#     systemctl restart student-api
+# - Vérifier avec : systemctl status student-api et journalctl -u student-api -n 30

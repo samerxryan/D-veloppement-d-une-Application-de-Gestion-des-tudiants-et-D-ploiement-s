@@ -1,0 +1,9 @@
+﻿@@SECTION RAM augmentée à 8 Go + OpenStack toujours UP
+@@CMD VBoxManage modifyvm OpenStack-Controller --memory 8192
+@@OUT RAM set to 8192 MB
+@@CMD ssh sms@127.0.0.1 -p 2224 "free -h | head -2"
+@@OUT               total        used        free      shared  buff/cache   available
+@@OUT Mem:           7.8Gi       885Mi       6.7Gi       8.3Mi       479Mi       6.9Gi
+@@CMD openstack service list (après reboot) / curl Horizon
+@@OUT nova, nova_legacy, ... services OK | Horizon HTTP 200
+@@OK Controller 8 Go RAM. OpenStack/Horizon opérationnel.

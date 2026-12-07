@@ -1,0 +1,15 @@
+# Persistent storage for PostgreSQL data (survives pod deletion / restart).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: student-3tier
+  labels:
+    app.kubernetes.io/part-of: student-3tier
+    app.kubernetes.io/component: database
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

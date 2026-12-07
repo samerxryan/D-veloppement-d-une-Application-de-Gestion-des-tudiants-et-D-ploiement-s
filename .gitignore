@@ -1,0 +1,23 @@
+# Environment secrets (never commit)
+.env
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+backend/venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local secrets / generated artifacts
+k8s/secret.yaml
+convert_pdf.log
+convert_pdf.ps1
+generate_report.py
+report_content.py

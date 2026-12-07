@@ -1,0 +1,33 @@
+﻿@@SECTION Configuration réseau Host-Only - adresses statiques
+@@CMD sudo bash /tmp/set-static.sh 192.168.56.10   (VM1 frontend)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe85:590e/64 fe80::a00:27ff:fe85:590e/64 
+enp0s8           UP             192.168.56.10/24 fe80::a00:27ff:fec4:2efa/64
+@@CMD sudo bash /tmp/set-static.sh 192.168.56.20   (VM2 backend)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fef6:9a1c/64 fe80::a00:27ff:fef6:9a1c/64 
+enp0s8           UP             192.168.56.20/24 fe80::a00:27ff:fe0c:801b/64
+@@CMD sudo bash /tmp/set-static.sh 192.168.56.30   (VM3 database)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:feab:c641/64 fe80::a00:27ff:feab:c641/64 
+enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe1a:58d3/64
+@@SECTION Vérification de la connectivité inter-VM
+@@CMD ping -c 3 192.168.56.30   (backend vers database)
+PING 192.168.56.30 (192.168.56.30) 56(84) bytes of data.
+64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=1.59 ms
+64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=1.32 ms
+64 bytes from 192.168.56.30: icmp_seq=3 ttl=64 time=1.75 ms
+
+--- 192.168.56.30 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 1.318/1.552/1.753/0.179 ms
+@@CMD ping -c 3 192.168.56.20   (frontend vers backend)
+PING 192.168.56.20 (192.168.56.20) 56(84) bytes of data.
+64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=1.14 ms
+64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=1.13 ms
+64 bytes from 192.168.56.20: icmp_seq=3 ttl=64 time=1.24 ms
+
+--- 192.168.56.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.128/1.169/1.243/0.052 ms
+@@OK Réseau privé 192.168.56.0/24 opérationnel entre les 3 VM.

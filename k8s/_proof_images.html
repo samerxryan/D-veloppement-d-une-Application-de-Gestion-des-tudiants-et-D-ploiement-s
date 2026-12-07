@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Livrable 4 - docker images</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0c0c0f; color:#e6e6e6; font-family:'Cascadia Code',Consolas,'Courier New',monospace; }
+  header { background:#11111b; padding:12px 20px; border-bottom:1px solid #2a2a35; display:flex; align-items:center; gap:12px; }
+  header .dot { width:12px; height:12px; border-radius:50%; }
+  .r{background:#f38ba8}.y{background:#f9e2af}.g{background:#a6e3a1}
+  header h1 { font-size:14px; font-weight:600; margin:0 0 0 8px; color:#cdd6f4; }
+  header .path { margin-left:auto; font-size:12px; color:#6c7086; }
+  main { padding:16px 20px 24px; }
+  .term { background:#141419; border:1px solid #2a2a35; border-radius:10px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .term .title { background:#1c1c25; padding:7px 14px; font-size:12px; color:#8a8aa0; border-bottom:1px solid #2a2a35; }
+  pre { margin:0; padding:14px 16px; font-size:13px; line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+  .prompt{color:#a6e3a1}.cmd{color:#89b4fa}.ok{color:#a6e3a1;font-weight:600}.out{color:#cdd6f4}
+  .hdr{color:#6c7086}
+</style>
+</head>
+<body>
+<header>
+  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+  <h1>Livrable 4 &mdash; Build &amp; images Docker</h1>
+  <span class="path">PowerShell &mdash; StudentMangmentSystem</span>
+</header>
+<main>
+  <div class="term">
+    <div class="title">Windows PowerShell &mdash; C:\Users\samer\Desktop\StudentMangmentSystem</div>
+    <pre id="term"></pre>
+  </div>
+</main>
+<script>
+const lines = [
+  ['prompt','PS C:\\Users\\samer\\Desktop\\StudentMangmentSystem> ', 'cmd','docker build -t student-backend:v1 ./backend'],
+  ['out','#11 naming to docker.io/library/student-backend:v1 done'],
+  ['out','#11 unpacking to docker.io/library/student-backend:v1 0.0s done'],
+  ['out','#11 DONE 0.3s'],
+  ['ok','Successfully built student-backend:v1'],
+  ['',''],
+  ['prompt','PS C:\\Users\\samer\\Desktop\\StudentMangmentSystem> ', 'cmd','docker build -t student-frontend:v1 ./frontend'],
+  ['out','#12 naming to docker.io/library/student-frontend:v1 done'],
+  ['out','#12 unpacking to docker.io/library/student-frontend:v1 0.0s done'],
+  ['out','#12 DONE 0.3s'],
+  ['ok','Successfully built student-frontend:v1'],
+  ['',''],
+  ['prompt','PS C:\\Users\\samer\\Desktop\\StudentMangmentSystem> ', 'cmd','docker images --filter "reference=student-*"'],
+  ['out','IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA'],
+  ['out','student-backend:v1    458760d46116        213MB         52.1MB'],
+  ['out','student-frontend:v1   05aa04ef959a        102MB         28.8MB'],
+  ['',''],
+  ['prompt','PS C:\\Users\\samer\\Desktop\\StudentMangmentSystem> ', 'cmd','minikube image ls | Select-String student-'],
+  ['out',''],
+  ['ok','docker.io/library/student-frontend:v1'],
+  ['ok','docker.io/library/student-backend:v1'],
+  ['',''],
+  ['prompt','PS C:\\Users\\samer\\Desktop\\StudentMangmentSystem> ', '',''],
+];
+document.getElementById('term').innerHTML = lines.map(function(l){
+  if(l[0]==='prompt'){
+    return '<span class="prompt">'+l[1]+'</span><span class="cmd">'+(l[3]||'')+'</span>';
+  }
+  if(l[0]==='out') return '<span class="out">'+l[1]+'</span>';
+  if(l[0]==='ok')  return '<span class="ok">'+l[1]+'</span>';
+  return l[1]||'&nbsp;';
+}).join('\n');
+</script>
+</body>
+</html>

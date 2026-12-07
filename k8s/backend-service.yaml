@@ -1,0 +1,19 @@
+# Internal-only Service for the REST API (ClusterIP, port 5000).
+# The frontend Nginx proxies /api to this service.
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+  namespace: student-3tier
+  labels:
+    app.kubernetes.io/part-of: student-3tier
+    app.kubernetes.io/component: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: backend
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+      protocol: TCP

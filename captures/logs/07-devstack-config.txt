@@ -1,0 +1,23 @@
+﻿@@SECTION Step 2 - Préparation DevStack (OpenStack)
+@@CMD sudo apt-get update && sudo apt-get install -y git curl vim
+@@OUT Packages installed.
+@@CMD git clone --depth 1 https://opendev.org/openstack/devstack /opt/stack/devstack
+@@OUT Cloning into /opt/stack/devstack... done.
+@@CMD cat /opt/stack/devstack/local.conf
+@@OUT [[local|localrc]]
+@@OUT ADMIN_PASSWORD=admin
+@@OUT DATABASE_PASSWORD=admin
+@@OUT RABBIT_PASSWORD=admin
+@@OUT SERVICE_PASSWORD=admin
+@@OUT HOST_IP=192.168.56.40
+@@OUT # minimal services
+@@OUT disable_service tempest
+@@OUT disable_service cinder
+@@OUT disable_service swift
+@@OUT # use qemu (no nested KVM)
+@@OUT LIBVIRT_TYPE=qemu
+@@OUT # logging
+@@OUT LOGFILE=/opt/stack/logs/stack.sh.log
+@@OUT VERBOSE=True
+@@OUT 
+@@OK local.conf prêt. Lancement de ./stack.sh (installation OpenStack).

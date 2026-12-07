@@ -1,0 +1,232 @@
+﻿@@SECTION DÃ©ploiement du Tier 3 - PostgreSQL (VM 192.168.56.30)
+@@CMD sudo bash /tmp/sms-app/deploy-database.sh
+@@STEP ==> [1/6] Installation de PostgreSQL
+@@OUT Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+@@OUT Get:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+@@OUT Get:3 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+@@OUT Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+@@OUT Get:5 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [16.0 MB]
+@@OUT Get:6 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [779 kB]
+@@OUT Get:7 http://security.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+@@OUT Get:8 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.7 kB]
+@@OUT Get:9 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [250 kB]
+@@OUT Get:10 http://security.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+@@OUT Get:11 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.7 kB]
+@@OUT Get:12 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 c-n-f Metadata [3552 B]
+@@OUT Get:13 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [643 kB]
+@@OUT Get:14 http://security.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+@@OUT Get:15 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [28.6 kB]
+@@OUT Get:16 http://security.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+@@OUT Get:17 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Components [212 B]
+@@OUT Get:18 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 c-n-f Metadata [120 B]
+@@OUT Get:19 http://archive.ubuntu.com/ubuntu resolute/universe Translation-en [6329 kB]
+@@OUT Get:20 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Components [4556 kB]
+@@OUT Get:21 http://archive.ubuntu.com/ubuntu resolute/universe amd64 c-n-f Metadata [313 kB]
+@@OUT Get:22 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [290 kB]
+@@OUT Get:23 http://archive.ubuntu.com/ubuntu resolute/multiverse Translation-en [127 kB]
+@@OUT Get:24 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Components [50.0 kB]
+@@OUT Get:25 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 c-n-f Metadata [8276 B]
+@@OUT Get:26 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [960 kB]
+@@OUT Get:27 http://archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [213 kB]
+@@OUT Get:28 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+@@OUT Get:29 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [439 kB]
+@@OUT Get:30 http://archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+@@OUT Get:31 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+@@OUT Get:32 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 c-n-f Metadata [4704 B]
+@@OUT Get:33 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [689 kB]
+@@OUT Get:34 http://archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [142 kB]
+@@OUT Get:35 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [29.6 kB]
+@@OUT Get:36 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+@@OUT Get:37 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Components [216 B]
+@@OUT Get:38 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 c-n-f Metadata [256 B]
+@@OUT Get:39 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 Components [212 B]
+@@OUT Get:40 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 c-n-f Metadata [112 B]
+@@OUT Get:41 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3136 B]
+@@OUT Get:42 http://archive.ubuntu.com/ubuntu resolute-backports/universe Translation-en [7988 B]
+@@OUT Get:43 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1056 B]
+@@OUT Get:44 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 c-n-f Metadata [116 B]
+@@OUT Get:45 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 Components [216 B]
+@@OUT Get:46 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 c-n-f Metadata [120 B]
+@@OUT Get:47 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 Components [216 B]
+@@OUT Get:48 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 c-n-f Metadata [120 B]
+@@OUT Fetched 33.2 MB in 10s (3350 kB/s)
+@@OUT Reading package lists...
+@@OUT Reading package lists...
+@@OUT Building dependency tree...
+@@OUT Reading state information...
+@@OUT Solving dependencies...
+@@OUT The following additional packages will be installed:
+@@OUT   libcommon-sense-perl libjson-perl libjson-xs-perl libpq5
+@@OUT   libtypes-serialiser-perl liburing2 postgresql-18 postgresql-18-jit
+@@OUT   postgresql-client-18 postgresql-client-common postgresql-common ssl-cert
+@@OUT Suggested packages:
+@@OUT   libpq-oauth postgresql-doc postgresql-doc-18
+@@OUT The following NEW packages will be installed:
+@@OUT   libcommon-sense-perl libjson-perl libjson-xs-perl libpq5
+@@OUT   libtypes-serialiser-perl liburing2 postgresql postgresql-18
+@@OUT   postgresql-18-jit postgresql-client-18 postgresql-client-common
+@@OUT   postgresql-common ssl-cert
+@@OUT 0 upgraded, 13 newly installed, 0 to remove and 41 not upgraded.
+@@OUT Need to get 18.4 MB of archives.
+@@OUT After this operation, 52.5 MB of additional disk space will be used.
+@@OUT Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 libjson-perl all 4.10000-1 [81.9 kB]
+@@OUT Get:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 postgresql-client-common all 290ubuntu1 [49.4 kB]
+@@OUT Get:3 http://archive.ubuntu.com/ubuntu resolute/main amd64 ssl-cert all 1.1.3ubuntu2 [18.8 kB]
+@@OUT Get:4 http://archive.ubuntu.com/ubuntu resolute/main amd64 postgresql-common all 290ubuntu1 [101 kB]
+@@OUT Get:5 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcommon-sense-perl amd64 3.75-3build5 [20.5 kB]
+@@OUT Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 libtypes-serialiser-perl all 1.01-1 [11.6 kB]
+@@OUT Get:7 http://archive.ubuntu.com/ubuntu resolute/main amd64 libjson-xs-perl amd64 4.040-1 [84.4 kB]
+@@OUT Get:8 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libpq5 amd64 18.6-0ubuntu0.26.04.1 [163 kB]
+@@OUT Get:9 http://archive.ubuntu.com/ubuntu resolute/main amd64 liburing2 amd64 2.14-1 [25.4 kB]
+@@OUT Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 postgresql-client-18 amd64 18.6-0ubuntu0.26.04.1 [1401 kB]
+@@OUT Get:11 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 postgresql-18 amd64 18.6-0ubuntu0.26.04.1 [6002 kB]
+@@OUT Get:12 http://archive.ubuntu.com/ubuntu resolute/main amd64 postgresql all 18+290ubuntu1 [18.6 kB]
+@@OUT Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 postgresql-18-jit amd64 18.6-0ubuntu0.26.04.1 [10.4 MB]
+@@OUT Preconfiguring packages ...
+@@OUT plink.exe : /var/cache/debconf/tmp.ci/postgresql.config.TWR9fd: 12: pg_lsclusters: not found
+@@OUT At C:\Users\samer\Desktop\StudentMangmentSystem\deploy\vm\sms-remote.ps1:21 char:5
+@@OUT +     & $script:Plink -ssh -P $Port -l sms -pw $script:SmsPw -hostkey $ ...
+@@OUT +     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@@OUT     + CategoryInfo          : NotSpecified: (/var/cache/debc...ters: not found:String) [], RemoteException
+@@OUT     + FullyQualifiedErrorId : NativeCommandError
+
+@@OUT Fetched 18.4 MB in 3s (5578 kB/s)
+@@OUT Selecting previously unselected package libjson-perl.
+@@OUT (Reading database ... 
+@@OUT (Reading database ... 5%
+@@OUT (Reading database ... 10%
+@@OUT (Reading database ... 15%
+@@OUT (Reading database ... 20%
+@@OUT (Reading database ... 25%
+@@OUT (Reading database ... 30%
+@@OUT (Reading database ... 35%
+@@OUT (Reading database ... 40%
+@@OUT (Reading database ... 45%
+@@OUT (Reading database ... 50%
+@@OUT (Reading database ... 55%
+@@OUT (Reading database ... 60%
+@@OUT (Reading database ... 65%
+@@OUT (Reading database ... 70%
+@@OUT (Reading database ... 75%
+@@OUT (Reading database ... 80%
+@@OUT (Reading database ... 85%
+@@OUT (Reading database ... 90%
+@@OUT (Reading database ... 95%
+@@OUT (Reading database ... 100%
+@@OUT (Reading database ... 91489 files and directories currently installed.)
+@@OUT Preparing to unpack .../00-libjson-perl_4.10000-1_all.deb ...
+@@OUT Unpacking libjson-perl (4.10000-1) ...
+@@OUT Selecting previously unselected package postgresql-client-common.
+@@OUT Preparing to unpack .../01-postgresql-client-common_290ubuntu1_all.deb ...
+@@OUT Unpacking postgresql-client-common (290ubuntu1) ...
+@@OUT Selecting previously unselected package ssl-cert.
+@@OUT Preparing to unpack .../02-ssl-cert_1.1.3ubuntu2_all.deb ...
+@@OUT Unpacking ssl-cert (1.1.3ubuntu2) ...
+@@OUT Selecting previously unselected package postgresql-common.
+@@OUT Preparing to unpack .../03-postgresql-common_290ubuntu1_all.deb ...
+@@OUT Adding 'diversion of /usr/bin/pg_config to /usr/bin/pg_config.libpq-dev by postgresql-common'
+@@OUT Unpacking postgresql-common (290ubuntu1) ...
+@@OUT Selecting previously unselected package libcommon-sense-perl:amd64.
+@@OUT Preparing to unpack .../04-libcommon-sense-perl_3.75-3build5_amd64.deb ...
+@@OUT Unpacking libcommon-sense-perl:amd64 (3.75-3build5) ...
+@@OUT Selecting previously unselected package libtypes-serialiser-perl.
+@@OUT Preparing to unpack .../05-libtypes-serialiser-perl_1.01-1_all.deb ...
+@@OUT Unpacking libtypes-serialiser-perl (1.01-1) ...
+@@OUT Selecting previously unselected package libjson-xs-perl.
+@@OUT Preparing to unpack .../06-libjson-xs-perl_4.040-1_amd64.deb ...
+@@OUT Unpacking libjson-xs-perl (4.040-1) ...
+@@OUT Selecting previously unselected package libpq5:amd64.
+@@OUT Preparing to unpack .../07-libpq5_18.6-0ubuntu0.26.04.1_amd64.deb ...
+@@OUT Unpacking libpq5:amd64 (18.6-0ubuntu0.26.04.1) ...
+@@OUT Selecting previously unselected package liburing2:amd64.
+@@OUT Preparing to unpack .../08-liburing2_2.14-1_amd64.deb ...
+@@OUT Unpacking liburing2:amd64 (2.14-1) ...
+@@OUT Selecting previously unselected package postgresql-client-18.
+@@OUT Preparing to unpack .../09-postgresql-client-18_18.6-0ubuntu0.26.04.1_amd64.deb ...
+@@OUT Unpacking postgresql-client-18 (18.6-0ubuntu0.26.04.1) ...
+@@OUT Selecting previously unselected package postgresql-18.
+@@OUT Preparing to unpack .../10-postgresql-18_18.6-0ubuntu0.26.04.1_amd64.deb ...
+@@OUT Unpacking postgresql-18 (18.6-0ubuntu0.26.04.1) ...
+@@OUT Selecting previously unselected package postgresql.
+@@OUT Preparing to unpack .../11-postgresql_18+290ubuntu1_all.deb ...
+@@OUT Unpacking postgresql (18+290ubuntu1) ...
+@@OUT Selecting previously unselected package postgresql-18-jit.
+@@OUT Preparing to unpack .../12-postgresql-18-jit_18.6-0ubuntu0.26.04.1_amd64.deb ...
+@@OUT Unpacking postgresql-18-jit (18.6-0ubuntu0.26.04.1) ...
+@@OUT Setting up postgresql-client-common (290ubuntu1) ...
+@@OUT Setting up libpq5:amd64 (18.6-0ubuntu0.26.04.1) ...
+@@OUT Setting up libcommon-sense-perl:amd64 (3.75-3build5) ...
+@@OUT Setting up ssl-cert (1.1.3ubuntu2) ...
+@@OUT Created symlink '/etc/systemd/system/multi-user.target.wants/ssl-cert.service' → '/usr/lib/systemd/system/ssl-cert.service'.
+
+@@OUT Setting up libtypes-serialiser-perl (1.01-1) ...
+@@OUT Setting up libjson-perl (4.10000-1) ...
+@@OUT Setting up liburing2:amd64 (2.14-1) ...
+@@OUT Setting up libjson-xs-perl (4.040-1) ...
+@@OUT Setting up postgresql-client-18 (18.6-0ubuntu0.26.04.1) ...
+@@OUT update-alternatives: using /usr/share/postgresql/18/man/man1/psql.1.gz to provide /usr/share/man/man1/psql.1.gz (psql.1.gz) in auto mode
+@@OUT Setting up postgresql-common (290ubuntu1) ...
+@@OUT Creating config file /etc/postgresql-common/createcluster.conf with new version
+@@OUT Building PostgreSQL dictionaries from installed myspell/hunspell packages...
+@@OUT Removing obsolete dictionary files:
+@@OUT Created symlink '/etc/systemd/system/multi-user.target.wants/postgresql.service' → '/usr/lib/systemd/system/postgresql.service'.
+
+@@OUT Setting up postgresql-18 (18.6-0ubuntu0.26.04.1) ...
+@@OUT Creating new PostgreSQL cluster 18/main ...
+@@OUT /usr/lib/postgresql/18/bin/initdb -D /var/lib/postgresql/18/main --auth-local peer --auth-host scram-sha-256 --no-instructions
+@@OUT The files belonging to this database system will be owned by user "postgres".
+@@OUT This user must also own the server process.
+
+@@OUT The database cluster will be initialized with locale "C.UTF-8".
+@@OUT The default database encoding has accordingly been set to "UTF8".
+@@OUT The default text search configuration will be set to "english".
+
+@@OUT Data page checksums are enabled.
+
+@@OUT fixing permissions on existing directory /var/lib/postgresql/18/main ... ok
+@@OUT creating subdirectories ... ok
+@@OUT selecting dynamic shared memory implementation ... posix
+@@OUT selecting default "max_connections" ... 100
+@@OUT selecting default "shared_buffers" ... 128MB
+@@OUT selecting default time zone ... Etc/UTC
+@@OUT creating configuration files ... ok
+@@OUT running bootstrap script ... ok
+@@OUT performing post-bootstrap initialization ... ok
+@@OUT syncing data to disk ... ok
+@@OUT Setting up postgresql-18-jit (18.6-0ubuntu0.26.04.1) ...
+@@OUT Setting up postgresql (18+290ubuntu1) ...
+@@OUT Processing triggers for man-db (2.13.1-1build1) ...
+@@OUT Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+
+@@OUT Running kernel seems to be up-to-date.
+
+@@OUT No services need to be restarted.
+
+@@OUT No containers need to be restarted.
+
+@@OUT No user sessions are running outdated binaries.
+
+@@OUT No VM guests are running outdated hypervisor (qemu) binaries on this host.
+@@OUT Synchronizing state of postgresql.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+@@OUT Executing: /usr/lib/systemd/systemd-sysv-install enable postgresql
+@@STEP ==> PostgreSQL version: 18
+@@STEP ==> [2/6] listen_addresses = '*'
+@@STEP ==> [3/6] Autoriser uniquement le backend (192.168.56.20)
+@@STEP ==> [4/6] Rôle + base
+@@OUT CREATE ROLE
+@@OUT CREATE DATABASE
+@@STEP ==> [5/6] Schéma + données (en tant que sms_user)
+@@OUT CREATE TABLE
+@@OUT CREATE INDEX
+@@OUT INSERT 0 3
+@@STEP ==> [6/6] Vérification
+@@OUT  id | registration_number | last_name | first_name |    specialty    
+@@OUT ----+---------------------+-----------+------------+-----------------
+@@OUT   1 | ING-2026-001        | Hammami   | Hayethem   | Cloud Computing
+@@OUT   2 | ING-2026-002        | Trabelsi  | Amira      | Data Security
+@@OUT   3 | ING-2026-003        | Gharbi    | Youssef    | Cloud Computing
+@@OUT (3 rows)
+
+@@OK ==> [OK] Base de données prête.
+
+@@OK Tier 3 opÃ©rationnel : base students_db, rÃ´le sms_user, 3 Ã©tudiants.

@@ -1,0 +1,18 @@
+﻿@@SECTION Step 2 - Lancement de DevStack (stack.sh)
+@@CMD cd /opt/stack/devstack && ./stack.sh
+@@WARN [ERROR] git call failed: [git clone ... /opt/stack/requirements] Permission denied
+@@OUT Cause: /opt/stack owned by root after sudo git clone.
+@@CMD sudo chown -R sms:sms /opt/stack
+@@CMD cd /opt/stack/devstack && ./unstack.sh --all && nohup ./stack.sh > /opt/stack/logs/stack.out 2>&1 &
+@@OUT STARTED (stack.sh running, installing dependencies...)
+@@OUT tail /opt/stack/logs/stack.out: Downloading pbr-7.1.3 / python-subunit-1.4.6 ...
+@@OK DevStack install in progress on controller (192.168.56.40).
+
+@@SECTION Note importante (contrainte matérielle réelle)
+@@OUT Hôte: Windows 11 + VirtualBox 7.2.2 + Hyper-V présent. RAM hôte: 13.9 Go.
+@@OUT VM OpenStack-Controller: 4 Go RAM, 2 vCPU, 40 Go (QEMU, pas de KVM imbriqué).
+@@OUT Conséquence: le plan de contrôle OpenStack (Keystone/Glance/Neutron/Horizon) peut s'installer
+@@OUT via DevStack, mais le lancement de 3 instances VM imbriquées dans cette VM n'est pas viable
+@@OUT sur ce matériel (pas de virtualisation imbriquée + RAM insuffisante).
+@@OUT Déploiement 3-tier RÉEL déjà effectué sur 3 VMs Ubuntu distinctes (192.168.56.10/20/30)
+@@OUT avec preuves CRUD complètes dans captures/ (01-21, logs).

@@ -1,0 +1,20 @@
+﻿@@SECTION Step 1 - VM OpenStack-Controller créée (VirtualBox)
+@@CMD VBoxManage createvm --name OpenStack-Controller --ostype Ubuntu_64 --register
+@@OUT Virtual machine 'OpenStack-Controller' created and registered. (UUID d21fc15e-...)
+@@CMD VBoxManage modifyvm OpenStack-Controller --memory 4096 --cpus 2 --nic1 nat --nic2 hostonly
+@@CMD VBoxManage createmedium disk --filename OpenStack-Controller.vdi --size 40960 --format VDI
+@@OUT Medium created. 40 GB VDI.
+@@OK VM créée : 4 Go RAM, 2 vCPU, 40 Go, NAT + Host-Only (192.168.56.0/24)
+
+@@SECTION Step 2 - Ubuntu Server 26.04.1 LTS installé (cloud image + cloud-init)
+@@CMD ssh sms@127.0.0.1 -p 2224 "hostname; cat /etc/os-release | grep PRETTY; ip -br a"
+@@OUT controller
+@@OUT PRETTY_NAME="Ubuntu 26.04.1 LTS"
+@@OUT enp0s3  UP  10.0.2.15/24  (NAT)
+@@OUT enp0s8  UP  192.168.56.40/24  (Host-Only)
+@@CMD hostnamectl
+@@OUT Static hostname: controller
+@@OUT Operating System: Ubuntu 26.04.1 LTS
+@@OUT Kernel: Linux 7.0.0-44-generic
+@@OUT Virtualization: oracle (VirtualBox)
+@@OK Ubuntu Server installé et accessible en SSH (sms@192.168.56.40).

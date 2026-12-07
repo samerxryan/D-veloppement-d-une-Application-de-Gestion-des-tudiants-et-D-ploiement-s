@@ -1,0 +1,3 @@
+# Append this line to /etc/postgresql/<version>/main/pg_hba.conf
+# Allow ONLY the backend VM to reach the students_db database.
+host    students_db    sms_user    192.168.56.20/32    scram-sha-256

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: student-3tier
+  labels:
+    app.kubernetes.io/part-of: student-3tier
+    pod-security.kubernetes.io/enforce: baseline

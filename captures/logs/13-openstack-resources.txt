@@ -1,0 +1,210 @@
+﻿@@SECTION Step 3 - Ressources OpenStack créées (réel)
+@@CMD source /opt/stack/devstack/openrc admin admin
+@@OUT At C:\Users\samer\Desktop\StudentMangmentSystem\deploy\vm\sms-remote.ps1:21 char:5
+@@OUT +     & $script:Plink -ssh -P $Port -l sms -pw $script:SmsPw -hostkey $ ...
+@@OUT +     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@@OUT     + FullyQualifiedErrorId : NativeCommandError
+@@SECTION SERVICES
+@@OUT +-------------+----------------+
+@@OUT | Name        | Type           |
+@@OUT +-------------+----------------+
+@@OUT | nova        | compute        |
+@@OUT | nova_legacy | compute_legacy |
+@@OUT | placement   | placement      |
+@@OUT | neutron     | network        |
+@@OUT | keystone    | identity       |
+@@OUT | glance      | image          |
+@@OUT +-------------+----------------+
+@@SECTION NETWORKS
+@@OUT +--------------------------------------+---------+--------------------------------------+
+@@OUT | ID                                   | Name    | Subnets                              |
+@@OUT +--------------------------------------+---------+--------------------------------------+
+@@OUT | 48e29c08-5482-4fae-8c9b-7aabd6614e95 | private | a8c50f0c-c57b-41cc-b254-2e1cc7cc0d85 |
+@@OUT | 76e25599-b8b8-4320-b9c4-163e6ff53bcc | public  | 15bce903-f90f-4903-9513-d86fb556cfd5 |
+@@OUT | 97cc97ec-7eeb-49d5-89a2-b5689f5db168 | sms-net | 001edf4e-a5d6-43ff-8a12-a9c85a11c5a5 |
+@@OUT +--------------------------------------+---------+--------------------------------------+
+@@SECTION SECURITY GROUPS
+@@OUT +--------------------------------------+-------------+------------------------+----------------------------------+------+--------+
+@@OUT | ID                                   | Name        | Description            | Project                          | Tags | Shared |
+@@OUT +--------------------------------------+-------------+------------------------+----------------------------------+------+--------+
+@@OUT | 00504972-920f-4c87-a912-f89a72023cac | default     | Default security group | db5e33b2e7b145a58fdfd48b4e045500 | []   | False  |
+@@OUT | 17fa089a-8dfa-4628-8e09-b9f4a6a080d5 | sg-backend  | Backend SG             | db5e33b2e7b145a58fdfd48b4e045500 | []   | False  |
+@@OUT | 8f6ae8d9-21a1-434f-a1eb-d0ce5cc559bb | sg-db       | Database SG            | db5e33b2e7b145a58fdfd48b4e045500 | []   | False  |
+@@OUT | c2c36d47-ae9d-4581-838b-0b49de9b5da6 | sg-frontend | Frontend SG            | db5e33b2e7b145a58fdfd48b4e045500 | []   | False  |
+@@OUT | dc08ac78-02e2-43aa-ace6-36b608bca7bd | default     | Default security group | ca8fa2096ebd4cad9393820632427713 | []   | False  |
+@@OUT +--------------------------------------+-------------+------------------------+----------------------------------+------+--------+
+@@SECTION HORIZON
+@@OUT HTTP
+@@OUT <!DOCTYPE html>
+@@OUT <html>
+@@OUT   <head>
+@@OUT     <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+@@OUT     <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+@@OUT     <meta name="viewport" content="width=device-width, initial-scale=1">
+@@OUT     <title>Login - OpenStack Dashboard</title>
+@@OUT <link rel="stylesheet" href="/dashboard/static/dashboard/css/output.b597bc3299cf.css" type="text/css" media="screen">
+@@OUT <link rel="stylesheet" href="/dashboard/static/dashboard/css/output.426f7b3bb134.css" type="text/css">
+@@OUT <link rel="stylesheet" href="/dashboard/static/dashboard/css/output.64feb1dc420a.css" type="text/css">
+@@OUT <link rel="shortcut icon" href="/dashboard/static/dashboard/img/favicon.ico"/>
+@@OUT <link rel="apple-touch-icon" sizes="180x180" href="/dashboard/static/dashboard/img/apple-touch-icon.png" />
+@@OUT <link rel="mask-icon" href="/dashboard/static/dashboard/img/safari-pinned-tab.svg" color="#5bbad5" />
+@@OUT   <style id="anti-clickjack">body{display:none !important;}</style>
+@@OUT   <script type="text/javascript" charset="utf-8">
+@@SECTION if (self  top) {
+@@OUT       var antiClickjack = document.getElementById("anti-clickjack");
+@@OUT       antiClickjack.parentNode.removeChild(antiClickjack);
+@@OUT     } else {
+@@OUT       top.location = self.location;
+@@OUT     }
+@@OUT   </script>
+@@OUT <script src="/dashboard/static/dashboard/js/output.64ac47d361c1.js"></script>
+@@OUT <script type="text/javascript" charset="utf-8">
+@@OUT   (function (global) {
+@@OUT     'use strict';
+@@OUT     // make translation info available on client
+@@OUT     horizon.languageCode = 'en';
+@@OUT     horizon.languageBidi = 'False';
+@@OUT     horizon.datepickerLocale = 'en';
+@@OUT     /* Load angular modules extensions list before we include angular/horizon.js */
+@@OUT     global.horizonPlugInModules = ['horizon.dashboard.project', 'horizon.dashboard.identity'];
+@@OUT     /* Storage for backend configuration variables which the frontend
+@@OUT      * should be aware of.
+@@OUT      */
+@@OUT     var conf = horizon.conf;
+@@OUT     conf.static_url = "/dashboard/static/";
+@@OUT     conf.ajax = {
+@@OUT       queue_limit: 10
+@@OUT     };
+@@OUT     conf.auto_fade_alerts = {
+@@OUT       delay: 3000,
+@@OUT       fade_duration: 1500,
+@@OUT       types: ['alert-success', 'alert-info']
+@@OUT     };
+@@OUT     conf.disable_password_reveal =
+@@OUT       false;
+@@OUT   })(this);
+@@OUT </script>
+@@OUT     <script type="text/javascript" charset="utf-8">
+@@OUT   /*
+@@OUT     Added so that we can append Horizon scoped JS events to
+@@OUT     the DOM load events without running in to the "horizon"
+@@OUT     name-space not currently being defined since we load the
+@@OUT     scripts at the bottom of the page.
+@@OUT   */
+@@OUT   var addHorizonLoadEvent = function(func) {
+@@OUT     var old_onload = window.onload;
+@@OUT     if (typeof window.onload != 'function') {
+@@OUT       window.onload = func;
+@@OUT     } else {
+@@OUT       window.onload = function() {
+@@OUT         old_onload();
+@@OUT         func();
+@@OUT       }
+@@OUT     }
+@@OUT   }
+@@OUT </script>
+@@OUT   </head>
+@@OUT   <body id="splash" ng-app="horizon.app" ng-strict-di>
+@@OUT     <noscript>
+@@OUT       <div class="alert alert-danger text-center javascript-disabled">
+@@OUT         This application requires JavaScript to be enabled in your web browser.
+@@OUT       </div>
+@@OUT     </noscript>
+@@OUT   <div class="container login">
+@@OUT     <div class="row">
+@@OUT       <div class="col-xs-11 col-sm-8 col-md-6 col-lg-5 horizontal-center">
+@@OUT <form id="" class="ng-pristine ng-valid ng-scope"
+@@OUT       method="POST"
+@@OUT       action="/dashboard/auth/login/"
+@@OUT       autocomplete="off"
+@@OUT       ng-controller="hzLoginController">
+@@OUT   <input type="hidden" name="csrfmiddlewaretoken" value="LXyl1lJrGpM9IUWOP4YPwZBGyDrmxpQ5fGrSkWb8ydh6wEdX7Lf0soMF0trCEfQL">
+@@OUT   <div class="panel panel-default">
+@@OUT     <div class="panel-heading">
+@@OUT <div class="text-center">
+@@OUT   <img class="splash-logo" src=/dashboard/static/dashboard/img/logo-splash.svg>
+@@OUT </div>
+@@OUT       <h3 class="login-title">
+@@OUT         Log in
+@@OUT       </h3>
+@@OUT     </div>
+@@OUT     <div class="panel-body">
+@@OUT         <div class="fake_credentials" style="display: none">
+@@OUT           <input type="text" name="fake_email" value="" autocomplete="new-password"/>
+@@OUT           <input type="password" name="fake_password" value="" autocomplete="new-password"/>
+@@OUT         </div>
+@@OUT       <fieldset hz-login-finder>
+@@OUT   <input type="hidden" name="region" value="default" id="id_region">
+@@OUT <div class="form-group required">
+@@OUT       <label class="control-label  required" for="id_username">
+@@OUT           <span class="field-label">User Name</span></label>
+@@OUT       <span class="hz-icon-required fa fa-asterisk"></span>
+@@OUT     <div class=" ">
+@@OUT           <input type="text" name="username" autofocus="autofocus" maxlength="255" class="form-control" id="id_username">
+@@OUT     </div>
+@@OUT </div>
+@@OUT <div class="form-group required">
+@@OUT       <label class="control-label  required" for="id_password">
+@@OUT           <span class="field-label">Password</span></label>
+@@OUT       <span class="hz-icon-required fa fa-asterisk"></span>
+@@OUT     <div class=" ">
+@@OUT           <input type="password" name="password" class="form-control" id="id_password">
+@@OUT     </div>
+@@OUT </div>
+@@OUT       </fieldset>
+@@OUT     </div>
+@@OUT     <div class="panel-footer">
+@@OUT         <button id="loginBtn" type="submit" class="btn btn-primary pull-right">
+@@OUT           <span>Sign In</span>
+@@OUT         </button>
+@@OUT         <div class="clearfix"></div>
+@@OUT     </div>
+@@OUT   </div>
+@@OUT </form>
+@@OUT       </div>
+@@OUT     </div>
+@@OUT   </div>
+@@OUT     <div id="footer">
+@@OUT     </div>
+@@OUT <script type="text/javascript" src="/dashboard/i18n/js/horizon+openstack_dashboard/"></script>
+@@OUT <script src="/dashboard/static/dashboard/js/output.1d4bb702fa27.js"></script>
+@@OUT <script src="/dashboard/static/dashboard/js/angular_template_cache_preloads.c94f5e2961e5.js"></script>
+@@OUT <script type="text/html" id="modal_template"><div class="modal" data-backdrop="{{modal_backdrop}}"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><a class="close" data-dismiss="modal" href="#"><span class="fa fa-times"></span></a><h3 class="modal-title">{{title}}</h3></div><div class="modal-body">
+@@OUT         {{{body}}}
+@@OUT       </div><div class="modal-footer"><a href="#" class="btn btn-default cancel" data-dismiss="modal">{{cancel}}</a><a href="#" class="btn {{confirmCssClass}}">{{confirm}}</a></div></div></div></div></script>
+@@OUT <script type="text/html" id="empty_row_template"><tr class="odd empty"><td colspan="{{colspan}}">{{no_items_label}}</td></tr></script>
+@@OUT <script type="text/html" id="alert_message_template"><div class="alert alert-dismissable fade in alert-{{type}}"><a class="close" data-dismiss="alert" href="#"><span class="fa fa-times"></span></a><p><strong>{{type_display}}</strong>
+@@OUT     {{#safe}}
+@@OUT       {{{message}}}
+@@OUT     {{/safe}}
+@@OUT     {{^safe}}
+@@OUT       {{message}}
+@@OUT       <a id="details_link" href="#message_details"  data-toggle="collapse"
+@@OUT          data-target="#message_details_{{id}}">Details</a><div id="message_details_{{id}}" class="collapse">
+@@OUT       {{details}}
+@@OUT       </div>
+@@OUT     {{/safe}}
+@@OUT   </p></div></script>
+@@OUT <script type="text/html" id="loader-modal"><div class="modal loading"><div class="modal-dialog modal-xs"><div class="modal-content"><div class="modal-body"><span class="loader fa fa-spinner fa-spin fa-5x text-center"></span><div class="loader-caption h4 text-center">{{text}}&hellip;</div></div></div></div></div></script>
+@@OUT <script type="text/html" id="loader-inline"><div class="loader-inline"><span class="loader fa fa-spinner fa-spin fa-4x text-center"></span><div class="loader-caption h4 text-center">{{text}}&hellip;</div></div></script>
+@@OUT <script type="text/html" id="membership_template"><ul class="nav nav-pills btn-group btn-group-sm"><li class="member" data-{{step_slug}}-id="{{data_id}}"><span class="display_name">{{display_name}}</span></li><li class="active"><a class="btn btn-primary" href="#add_remove">{{text}}</a></li><li class="dropdown role_options"><a class="dropdown-toggle btn btn-default" data-toggle="dropdown" href="#"><span class="roles_display">{{roles_label}}</span><span class="fa fa-caret-down"></span></a><ul class="dropdown-menu dropdown-menu-right role_dropdown">
+@@OUT       {{#roles}}
+@@OUT       <li data-role-id="{{role_id}}"><a target="_blank"><span class="fa fa-check"></span>
+@@OUT           {{role_name}}
+@@OUT         </a></li>
+@@OUT       {{/roles}}
+@@OUT     </ul></li></ul></script>
+@@OUT <script type="text/html" id="confirm_modal"><div class="confirm-wrapper"><span class="confirm-list" style="word-wrap: break-word; word-break: normal;">
+@@OUT       You have selected: {{selection}}.
+@@OUT     </span><span class="confirm-text">Please confirm your selection. </span><span class="confirm-help">{{help}}</span></div></script>
+@@OUT <script type="text/html" id="progress-modal"><div class="modal loading"><div class="modal-dialog modal-sm"><div class="modal-content"><div class="modal-body"><div class="modal-progress-loader"><div class="progress-text"><div class="progress"><div class="progress-bar " role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div></div><span class="progress-bar-text">0%</span></div><div class="progress-label text-center h4">{{text}}</div></div></div></div></div></div></script>
+@@OUT <script>
+@@OUT   // Call init on DOM ready.
+@@OUT   $(document).ready(horizon.init);
+@@OUT </script>
+@@OUT     <div id="modal_wrapper"></div>
+@@OUT   </body>
+@@OUT </html>
+@@OUT <!-- OaSQS6iIYunV -->HTTP
+@@OK Réseau sms-net + subnet sms-subnet + SG sg-frontend/sg-backend/sg-db créés.
+@@OK Horizon accessible: http://192.168.56.40/dashboard (admin/admin).
